@@ -101,12 +101,12 @@ done
 [ -n "$got" ] || fail "/_rystic/version on $ADDR reported no model hash"
 [ "$got" = "$HASH" ] || fail "$ADDR answered model $got, not the $HASH its own banner names — that port is not this twin's"
 
-# Airtable takes the token as a bearer header; the twin accepts any non-empty
-# one. Every request has a deadline, so a twin that stops answering fails the
+# Airtable takes the token as a Bearer header; the twin accepts any token
+# shaped like a personal access token. Every request has a deadline, so a twin that stops answering fails the
 # check instead of hanging it.
 B="http://$ADDR"
 BASE=appLnch0000000001
-AUTH='Authorization: Bearer patRysticExample.placeholder'
+AUTH='Authorization: Bearer patRysticExample0.0000000000000000000000000000000000000000000000000000000000000000'
 CURL=(curl -s --noproxy '*' --max-time 30)
 api() { "${CURL[@]}" -H "$AUTH" "$@"; }
 

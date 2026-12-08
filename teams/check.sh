@@ -106,11 +106,24 @@ done
 # non-empty one. Every request has a deadline, so a twin that stops answering
 # fails the check instead of hanging it.
 B="http://$ADDR/v1.0"
-TEAM=cbf3b6c5-da02-4328-8ce5-c07955f5ca5a
-CHANNEL='19:73c156033377511ca75a08dfe79e1d0f@thread.tacv2'
 AUTH='Authorization: Bearer placeholder-token'
 CURL=(curl -s --noproxy '*' --max-time 30)
 api() { "${CURL[@]}" -H "$AUTH" "$@"; }
+
+# The ids come from the scenario itself, the caller's one team and that team's
+# one channel, so a rebuilt scenario cannot leave them stale.
+first_id() {
+  tr -d '\n' | sed -n 's/^[^[]*"value" *: *\[ *{/{/p' | grep -o '"id" *: *"[^"]*"' | head -1 \
+    | sed 's/.*"\([^"]*\)"$/\1/'
+}
+joined=$(api -w ' %{http_code}' "$B/me/joinedTeams")
+case "$joined" in *' 200') ;; *) fail "the caller's teams did not list: ${joined:0:300}" ;; esac
+TEAM=$(printf '%s' "${joined% *}" | first_id)
+[ -n "$TEAM" ] || fail "the caller's teams listed no team: ${joined:0:300}"
+channels=$(api -w ' %{http_code}' "$B/teams/$TEAM/channels")
+case "$channels" in *' 200') ;; *) fail "the team's channels did not list: ${channels:0:300}" ;; esac
+CHANNEL=$(printf '%s' "${channels% *}" | first_id)
+[ -n "$CHANNEL" ] || fail "the team listed no channel: ${channels:0:300}"
 
 seeded=$(api -w ' %{http_code}' "$B/teams/$TEAM")
 case "$seeded" in
