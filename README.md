@@ -6,7 +6,7 @@ Customer scripts for Rystic simulators, one folder per simulator. Each one also 
 |---|---|
 | kalshi | `check.sh`, `trade-check.sh`, `api-check.py`, `bots/` (simple-bot, balance-watcher, book-reader, random-walker), `recordings/capture-setup.sh` |
 | github-pulls | `check.sh`, `bots/` (see below) |
-| airtable, anthropic, clerk, dropbox, gmail, google-calendar, google-drive, hubspot, jira, linear, lob, modal, notion, okta, onedrive, outlook, outlook-calendar, paypal, posthog, quickbooks, resend, s3, sharepoint, shopify, shopify-storefront, slack, stripe, teams, word | `check.sh` |
+| airtable, anthropic, asana, clerk, dropbox, gmail, google-calendar, google-drive, hubspot, jira, linear, lob, modal, notion, okta, onedrive, outlook, outlook-calendar, paypal, posthog, quickbooks, resend, s3, sharepoint, shopify, shopify-storefront, slack, stripe, teams, word | `check.sh` |
 
 `environments/` has example multi-twin stacks: stack file plus the compose file Rystic exports from it. `environments/export-seeds/` is a script that exports your real Clerk, Stripe, Resend and GitHub accounts as seed files.
 
